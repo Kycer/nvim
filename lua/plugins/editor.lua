@@ -37,17 +37,13 @@ return {
       'rafamadriz/friendly-snippets',
     },
     build = function(plugin)
-      local metadata = vim
-        .system({ 'cargo', 'metadata', '--no-deps', '--format-version', '1' }, {
-          cwd = plugin.dir,
-          text = true,
-        })
-        :wait()
-      if metadata.code ~= 0 then error(metadata.stderr) end
+      if vim.fn.executable('cargo') == 0 then return end
 
-      -- Blink only checks CARGO_TARGET_DIR, while Cargo also reads target-dir from its config.
+      -- Keep Cargo's output where Blink looks for it, even with a custom Cargo config.
       local previous_target = vim.env.CARGO_TARGET_DIR
-      vim.env.CARGO_TARGET_DIR = vim.json.decode(metadata.stdout).target_directory
+      local target = previous_target or 'target'
+      if vim.fn.isabsolutepath(target) == 0 then target = vim.fs.joinpath(plugin.dir, target) end
+      vim.env.CARGO_TARGET_DIR = target
       local ok, err = pcall(function() require('blink.cmp').build():wait() end)
       vim.env.CARGO_TARGET_DIR = previous_target
       if not ok then error(err) end

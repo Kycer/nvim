@@ -189,7 +189,7 @@ local dashboard = {
         icon = ' ',
         key = 's',
         desc = 'Restore Session',
-        action = ':AutoSession search',
+        action = function() require('mini.sessions').select('read') end,
       },
       { icon = '󰒲 ', key = 'l', desc = 'Lazy', action = ':Lazy', enabled = package.loaded.lazy ~= nil },
       { icon = ' ', key = 'q', desc = 'Quit', action = ':qa' },
@@ -295,7 +295,6 @@ local picker = {
       ignored = true,
       exclude = { '.git' },
       focus = 'list',
-      layout = { preset = 'sidebar', preview = false },
       config = function(opts)
         opts.hidden = find_project_root(opts.cwd) ~= nil
         -- Defining a source config replaces Snacks' built-in one, so preserve

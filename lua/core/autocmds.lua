@@ -18,9 +18,7 @@ local function call_rime(method, args)
   return vim.system(command, { text = true }):wait()
 end
 
-local function set_rime_ascii_mode(enabled)
-  call_rime('SetAsciiMode', { 'b', tostring(enabled) })
-end
+local function set_rime_ascii_mode(enabled) call_rime('SetAsciiMode', { 'b', tostring(enabled) }) end
 
 local previous_rime_ascii_mode = true
 local rime_group = augroup('rime_auto_switch')
@@ -176,4 +174,14 @@ vim.api.nvim_create_autocmd('FileType', {
     vim.opt_local.spell = true
     vim.opt_local.spelllang = { 'en_us', 'cjk' }
   end,
+})
+
+vim.api.nvim_create_user_command('ClearUndo', function()
+  local old = vim.bo.undolevels
+
+  vim.bo.undolevels = -1
+  vim.cmd([[execute "normal! a \<BS>\<Esc>"]])
+  vim.bo.undolevels = old
+end, {
+  desc = 'Clear current buffer undo history',
 })

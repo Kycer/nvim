@@ -3,7 +3,7 @@ return {
     'stevearc/oil.nvim',
     cmd = 'Oil',
     dependencies = {
-      { 'echasnovski/mini.icons', opts = {} },
+      { 'nvim-mini/mini.icons', opts = {} },
     },
     config = function() require('configs.oil') end,
   },

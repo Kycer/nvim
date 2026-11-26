@@ -38,7 +38,7 @@ local function start_highlight(bufnr)
   if not vim.api.nvim_buf_is_valid(bufnr) or not vim.api.nvim_buf_is_loaded(bufnr) then return end
   if vim.bo[bufnr].buftype ~= '' then return end
 
-  -- AutoSession 在 VimEnter 中恢复的 Buffer 可能错过文件类型检测。
+  -- 恢复会话时补做可能错过的文件类型检测。
   if vim.bo[bufnr].filetype == '' then
     local filetype = vim.filetype.match({ buf = bufnr })
     if filetype then vim.bo[bufnr].filetype = filetype end

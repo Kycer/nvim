@@ -73,12 +73,13 @@ return {
     },
     -- session
     {
-        'rmagatti/auto-session',
-        lazy = false,
+        'nvim-mini/mini.sessions',
+        lazy = true,
         opts = {
-            suppressed_dirs = { '~/', '~/Projects', '~/Downloads', '/' },
-            auto_restore_last_session = false,
-            -- log_level = 'debug',
+            autoread = false,
+            autowrite = false,
+            directory = vim.fn.stdpath('data') .. '/sessions',
+            file = '',
         },
     },
     {

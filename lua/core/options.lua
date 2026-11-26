@@ -1,6 +1,9 @@
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
+-- 启动时隐藏 Neovim 自带的欢迎页
+vim.opt.shortmess:append('I')
+
 -- 退出、关闭修改过的 Buffer 时先确认
 vim.o.confirm = true
 -- 显示每个窗口的状态栏
@@ -34,6 +37,8 @@ vim.o.softtabstop = 2
 vim.o.expandtab = true
 -- 保持项目工作目录，不随当前文件自动切换
 vim.o.autochdir = false
+-- 会话保存窗口和 Buffer 的局部选项
+vim.opt.sessionoptions:append('localoptions')
 -- 在光标上方和下方保留的最小屏幕行数
 vim.o.scrolloff = 4
 -- 自动缩进

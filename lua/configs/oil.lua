@@ -7,7 +7,7 @@ end
 local detail = false
 
 oil.setup({
-  default_file_explorer = true,
+  default_file_explorer = false,
   float = {
     padding = 2,
     max_width = 0.8,

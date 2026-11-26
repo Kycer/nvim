@@ -215,10 +215,42 @@ map(
   function() require('bookmarks').bookmark_clear_all() end,
   { desc = 'Tools: 清除全部书签' }
 )
-map('n', '<leader>ts', '<cmd>AutoSession save<cr>', { desc = 'Tools: 保存当前会话' })
-map('n', '<leader>tr', '<cmd>AutoSession restore<cr>', { desc = 'Tools: 恢复最近会话' })
-map('n', '<leader>tf', '<cmd>AutoSession search<cr>', { desc = 'Tools: 查找并恢复会话' })
-map('n', '<leader>td', '<cmd>AutoSession delete<cr>', { desc = 'Tools: 删除会话' })
+
+local function cwd_session_name()
+  -- 沿用 AutoSession 的目录编码，以便直接识别已有会话。
+  local cwd = vim.fn.getcwd(-1, -1):gsub('\n', '\r\n')
+  local name = cwd:gsub([=[[/\:*?"'<>+ |%.%%]]=], function(char) return ('%%%02X'):format(char:byte()) end)
+  return name .. '.vim'
+end
+
+map('n', '<leader>ts', function()
+  local sessions = require('mini.sessions')
+  local active = vim.v.this_session
+  local name = vim.fs.basename(active)
+  if vim.fs.dirname(active) == sessions.config.directory and vim.fn.isabsolutepath(vim.uri_decode(name)) == 0 then
+    sessions.write(name)
+  else
+    sessions.write(cwd_session_name())
+  end
+end, { desc = 'Tools: 保存当前会话' })
+map(
+  'n',
+  '<leader>tr',
+  function() require('mini.sessions').read(cwd_session_name()) end,
+  { desc = 'Tools: 恢复当前目录会话' }
+)
+map(
+  'n',
+  '<leader>tf',
+  function() require('mini.sessions').select('read') end,
+  { desc = 'Tools: 查找并恢复会话' }
+)
+map(
+  'n',
+  '<leader>td',
+  function() require('mini.sessions').delete(cwd_session_name(), { force = true }) end,
+  { desc = 'Tools: 删除当前目录会话' }
+)
 
 -- Tools / Crates
 map('n', '<leader>tcc', '<cmd>Crates show_crate_popup<cr>', { desc = 'Tools: 查看当前 Crate 信息' })
